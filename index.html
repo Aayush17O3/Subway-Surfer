@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subway Surfer — Aayush Mishra</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Header with Game Title, Sound Toggle & Light/Dark Mode Switcher -->
+  <header class="top-bar">
+    <h1 class="game-title">Subway Surfer</h1>
+    <div class="header-controls">
+      <button id="sound-toggle" class="theme-btn" type="button" aria-label="Toggle Sound Effects">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label">Sound On</span>
+      </button>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle Light and Dark Mode">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Game Area -->
+  <main class="game-wrapper">
+    <!-- Heads-Up Display (HUD): Score, Coins, Distance & Best Score -->
+    <section class="hud" aria-label="Game stats">
+      <div class="stat-card">
+        <span class="stat-label">Score</span>
+        <span id="score-display" class="stat-value">0</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Coins</span>
+        <span id="coins-display" class="stat-value">0</span>
+      </div>
+
+      <div class="stat-card progress-card">
+        <div class="progress-header">
+          <span class="stat-label">Distance</span>
+          <span id="distance-display" class="stat-value">0m</span>
+        </div>
+        <div class="progress-track" title="Progress to next 1000m milestone">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="progress-header">
+          <span class="stat-label">Best</span>
+          <span id="best-display" class="stat-label">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Canvas + Menu Overlays -->
+    <section class="canvas-container">
+      <canvas id="game-canvas" width="480" height="640"></canvas>
+
+      <!-- 1. Start Screen Overlay -->
+      <div id="start-screen" class="overlay">
+        <div class="overlay-card">
+          <h2>Ready to Run?</h2>
+          <p class="overlay-subtitle">
+            Outrun the police, dodge trains and barriers, and push your distance as far as you can!
+          </p>
+          <ul class="controls-list">
+            <li><kbd>←</kbd> / <kbd>→</kbd> or <kbd>A</kbd> / <kbd>D</kbd> — Switch Lanes</li>
+            <li><kbd>↑</kbd> / <kbd>W</kbd> / <kbd>Space</kbd> — Jump</li>
+            <li><kbd>↓</kbd> / <kbd>S</kbd> — Roll / Duck</li>
+          </ul>
+          <button id="start-btn" class="primary-btn" type="button">Start Run</button>
+        </div>
+      </div>
+
+      <!-- 2. Game Over Overlay (Retry Button) -->
+      <div id="gameover-screen" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 class="lose-heading">Wiped Out!</h2>
+          <p class="overlay-subtitle">You crashed into an obstacle.</p>
+          <div class="result-stats">
+            <div><span>Score</span><strong id="gameover-score">0</strong></div>
+            <div><span>Coins</span><strong id="gameover-coins">0</strong></div>
+            <div><span>Distance</span><strong id="gameover-distance">0m</strong></div>
+          </div>
+          <button id="retry-btn" class="primary-btn" type="button">Retry</button>
+        </div>
+      </div>
+
+      <!-- 3. New High Score Overlay (Play Again Button) -->
+      <div id="win-screen" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 class="win-heading">New High Score!</h2>
+          <p id="win-subtitle" class="overlay-subtitle">You beat your personal best!</p>
+          <div class="result-stats">
+            <div><span>Final Score</span><strong id="win-score">0</strong></div>
+            <div><span>Coins</span><strong id="win-coins">0</strong></div>
+            <div><span>Distance</span><strong id="win-distance">0m</strong></div>
+          </div>
+          <button id="play-again-btn" class="primary-btn" type="button">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Controls Hint Below Canvas -->
+    <p class="footer-hint">Tip: You can also swipe on touchscreens to move, jump, or roll.</p>
+  </main>
+
+  <!-- Copyright Footer -->
+  <footer class="copyright-footer">
+    &copy; 2026 <strong>Aayush Mishra</strong>. All rights reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
