@@ -4,111 +4,145 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Subway Surfer — Aayush Mishra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Top Header with Game Title, Sound Toggle & Light/Dark Mode Switcher -->
-  <header class="top-bar">
-    <h1 class="game-title">Subway Surfer</h1>
-    <div class="header-controls">
-      <button id="sound-toggle" class="theme-btn" type="button" aria-label="Toggle Sound Effects">
-        <span id="sound-icon">🔊</span>
-        <span id="sound-label">Sound On</span>
-      </button>
-      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle Light and Dark Mode">
-        <span id="theme-icon">🌙</span>
-        <span id="theme-label">Dark Mode</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Main Game Area -->
-  <main class="game-wrapper">
-    <!-- Heads-Up Display (HUD): Score, Coins, Distance & Best Score -->
-    <section class="hud" aria-label="Game stats">
-      <div class="stat-card">
-        <span class="stat-label">Score</span>
-        <span id="score-display" class="stat-value">0</span>
+  <div class="viewport-shell">
+    <!-- Minimal Floating Top Bar -->
+    <header class="top-nav">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span class="brand-name">SUBWAY SURFER</span>
       </div>
 
-      <div class="stat-card">
-        <span class="stat-label">Coins</span>
-        <span id="coins-display" class="stat-value">0</span>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="icon-pill" type="button" aria-label="Toggle Sound Effects">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Sound On</span>
+        </button>
+        <button id="theme-toggle" class="icon-pill" type="button" aria-label="Toggle Light and Dark Mode">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Dark Mode</span>
+        </button>
       </div>
+    </header>
 
-      <div class="stat-card progress-card">
-        <div class="progress-header">
-          <span class="stat-label">Distance</span>
-          <span id="distance-display" class="stat-value">0m</span>
-        </div>
-        <div class="progress-track" title="Progress to next 1000m milestone">
-          <div id="progress-fill" class="progress-fill"></div>
-        </div>
-        <div class="progress-header">
-          <span class="stat-label">Best</span>
-          <span id="best-display" class="stat-label">0</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Game Canvas + Menu Overlays -->
-    <section class="canvas-container">
-      <canvas id="game-canvas" width="480" height="640"></canvas>
-
-      <!-- 1. Start Screen Overlay -->
-      <div id="start-screen" class="overlay">
-        <div class="overlay-card">
-          <h2>Ready to Run?</h2>
-          <p class="overlay-subtitle">
-            Outrun the police, dodge trains and barriers, and push your distance as far as you can!
-          </p>
-          <ul class="controls-list">
-            <li><kbd>←</kbd> / <kbd>→</kbd> or <kbd>A</kbd> / <kbd>D</kbd> — Switch Lanes</li>
-            <li><kbd>↑</kbd> / <kbd>W</kbd> / <kbd>Space</kbd> — Jump</li>
-            <li><kbd>↓</kbd> / <kbd>S</kbd> — Roll / Duck</li>
-          </ul>
-          <button id="start-btn" class="primary-btn" type="button">Start Run</button>
-        </div>
-      </div>
-
-      <!-- 2. Game Over Overlay (Retry Button) -->
-      <div id="gameover-screen" class="overlay hidden">
-        <div class="overlay-card">
-          <h2 class="lose-heading">Wiped Out!</h2>
-          <p class="overlay-subtitle">You crashed into an obstacle.</p>
-          <div class="result-stats">
-            <div><span>Score</span><strong id="gameover-score">0</strong></div>
-            <div><span>Coins</span><strong id="gameover-coins">0</strong></div>
-            <div><span>Distance</span><strong id="gameover-distance">0m</strong></div>
+    <!-- Unified Seamless Game Device Frame -->
+    <main class="game-frame">
+      <!-- Slim Integrated Telemetry Bar -->
+      <section class="hud-strip" aria-label="Game stats">
+        <div class="hud-left">
+          <div class="hud-metric">
+            <span class="metric-icon">🪙</span>
+            <strong id="coins-display">0</strong>
           </div>
-          <button id="retry-btn" class="primary-btn" type="button">Retry</button>
-        </div>
-      </div>
-
-      <!-- 3. New High Score Overlay (Play Again Button) -->
-      <div id="win-screen" class="overlay hidden">
-        <div class="overlay-card">
-          <h2 class="win-heading">New High Score!</h2>
-          <p id="win-subtitle" class="overlay-subtitle">You beat your personal best!</p>
-          <div class="result-stats">
-            <div><span>Final Score</span><strong id="win-score">0</strong></div>
-            <div><span>Coins</span><strong id="win-coins">0</strong></div>
-            <div><span>Distance</span><strong id="win-distance">0m</strong></div>
+          <div class="hud-divider"></div>
+          <div class="hud-metric">
+            <strong id="distance-display">0m</strong>
           </div>
-          <button id="play-again-btn" class="primary-btn" type="button">Play Again</button>
         </div>
+
+        <div class="hud-right">
+          <div class="score-stack">
+            <span class="best-line">BEST <strong id="best-display">0</strong></span>
+            <strong id="score-display" class="live-score">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Razor-Thin Glowing 1000m Milestone Progress Bar -->
+      <div class="milestone-rail" title="Progress to next 1000m bonus">
+        <div id="progress-fill" class="milestone-fill"></div>
       </div>
-    </section>
 
-    <!-- Quick Controls Hint Below Canvas -->
-    <p class="footer-hint">Tip: You can also swipe on touchscreens to move, jump, or roll.</p>
-  </main>
+      <!-- Main Live Canvas + Overlays -->
+      <section class="canvas-stage">
+        <canvas id="game-canvas" width="480" height="640"></canvas>
 
-  <!-- Copyright Footer -->
-  <footer class="copyright-footer">
-    &copy; 2026 <strong>Aayush Mishra</strong>. All rights reserved.
-  </footer>
+        <!-- 1. Open-Air Start Screen (Shows Live World Behind It) -->
+        <div id="start-screen" class="overlay overlay-open">
+          <div class="hero-top">
+            <span class="hero-kicker">ENDLESS EDITION</span>
+            <h1 class="hero-title">SUBWAY<br /><span>SURFER</span></h1>
+            <p class="hero-tagline">Outrun the chase. Beat your record.</p>
+          </div>
+
+          <div class="hero-bottom">
+            <button id="start-btn" class="play-cta" type="button">
+              <span>▶</span> Start Run
+            </button>
+            <div class="quick-keys" aria-label="Controls">
+              <span><kbd>←</kbd><kbd>→</kbd> Move</span>
+              <span><kbd>↑</kbd> Jump</span>
+              <span><kbd>↓</kbd> Roll</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Game Over Overlay (Retry Button) -->
+        <div id="gameover-screen" class="overlay overlay-modal hidden">
+          <div class="result-sheet">
+            <span class="sheet-badge badge-lose">RUN ENDED</span>
+            <h2 class="lose-heading">Wiped Out!</h2>
+            <p class="overlay-subtitle">You crashed into an obstacle.</p>
+
+            <div class="result-stats">
+              <div class="stat-tile">
+                <span>Score</span>
+                <strong id="gameover-score">0</strong>
+              </div>
+              <div class="stat-tile">
+                <span>Coins</span>
+                <strong id="gameover-coins">0</strong>
+              </div>
+              <div class="stat-tile">
+                <span>Distance</span>
+                <strong id="gameover-distance">0m</strong>
+              </div>
+            </div>
+
+            <button id="retry-btn" class="action-btn" type="button">Retry</button>
+          </div>
+        </div>
+
+        <!-- 3. New High Score Overlay (Play Again Button) -->
+        <div id="win-screen" class="overlay overlay-modal hidden">
+          <div class="result-sheet sheet-win">
+            <span class="sheet-badge badge-win">★ NEW RECORD</span>
+            <h2 class="win-heading">New High Score!</h2>
+            <p id="win-subtitle" class="overlay-subtitle">You beat your personal best!</p>
+
+            <div class="result-stats">
+              <div class="stat-tile">
+                <span>Final Score</span>
+                <strong id="win-score">0</strong>
+              </div>
+              <div class="stat-tile">
+                <span>Coins</span>
+                <strong id="win-coins">0</strong>
+              </div>
+              <div class="stat-tile">
+                <span>Distance</span>
+                <strong id="win-distance">0m</strong>
+              </div>
+            </div>
+
+            <button id="play-again-btn" class="action-btn btn-win" type="button">Play Again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Signature Footer -->
+    <footer class="signature-footer">
+      &copy; 2026 <strong>Aayush Mishra</strong> · All rights reserved
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
 </html>
+
